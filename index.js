@@ -17,7 +17,10 @@ const upload = multer({
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+
+    origin: ["http://localhost:5173",
+              "https://our-college-notes.netlify.app"
+    ],
     credentials: true,
   }),
 );
