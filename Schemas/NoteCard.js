@@ -1,0 +1,18 @@
+const { Schema } = require("mongoose");
+
+const NoteCard=new Schema({
+    title:{
+        type:String,
+        required:true,
+    },
+    Description:{
+        type:String,
+        required:true,
+    },
+    DownloadLink:{
+        type:String,
+        required:true,
+    },
+});
+
+module.exports={ NoteCard }; 
