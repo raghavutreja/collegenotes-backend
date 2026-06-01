@@ -60,18 +60,9 @@ passport.use(new LocalStrategy(UserModel.authenticate()));
 passport.serializeUser(UserModel.serializeUser());
 passport.deserializeUser(UserModel.deserializeUser());
 
-//MiddleWares
-const isAuthenticated = (req, res, next) => {
-  if (req.isAuthenticated()) {
-    return next();
-  }
-  return res.status(401).json({
-    message: "Please Login",
-  });
-};
 
 //Add Notes Post Route
-app.post("/addnotes", isAuthenticated, async (req, res) => {
+app.post("/addnotes", async (req, res) => {
   console.log(req.body);
   try {
     const { title, Description, DownloadLink } = req.body;
@@ -87,7 +78,8 @@ app.post("/addnotes", isAuthenticated, async (req, res) => {
     console.log(err);
     res
       .status(404)
-      .send("Notes Creationg Failed Please Retry in Appropriate Way");
+      .send("Notes Creationg Failed Please Retry in Appropriate Way")
+      .json("its ok");
   }
 });
 
@@ -143,7 +135,6 @@ app.post("/login", passport.authenticate("local"), (req, res) => {
 //Add DailyNote Post Route
 app.post(
   "/addpost",
-  isAuthenticated,
   upload.single("image"),
   async (req, res) => {
     try {
