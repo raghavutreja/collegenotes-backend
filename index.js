@@ -169,7 +169,7 @@ app.post(
 //All Daily Posts
 app.get("/allposts", async (req, res) => {
   try {
-    let Allposts = await PostModel.find({});
+    let Allposts = await PostModel.find({}).sort({ _id: -1 });
     res.json(Allposts);
   } catch (err) {
     res.send("Please Try Again");
@@ -179,7 +179,7 @@ app.get("/allposts", async (req, res) => {
 //All Pdfs Route
 app.get("/allnotes", async (req, res) => {
   try {
-    let Allnotes = await NoteModel.find({});
+    let Allnotes = await NoteModel.find({}).sort({ _id: -1 });
     res.json(Allnotes);
   } catch (err) {
     res.send("Please try again Notes are not getting loaded");
