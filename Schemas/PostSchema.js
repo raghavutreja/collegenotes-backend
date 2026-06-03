@@ -4,6 +4,7 @@ const PostSchema=new Schema({
     title:{
         required:true,
         type:String,
+        unique:true,
     },
     Description:{
         required:true,
@@ -11,6 +12,7 @@ const PostSchema=new Schema({
     },
     ImageLink:{
         required:true,
+        unique:true,
         type:String,
     },
 });

@@ -4,6 +4,7 @@ const NoteCard=new Schema({
     title:{
         type:String,
         required:true,
+        unique:true,
     },
     Description:{
         type:String,
@@ -11,6 +12,7 @@ const NoteCard=new Schema({
     },
     DownloadLink:{
         type:String,
+        unique:true,
         required:true,
     },
 });

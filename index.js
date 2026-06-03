@@ -210,6 +210,57 @@ app.get("/logout", (req, res) => {
   });
 });
 
+//Delete Routes
+//Delete Pdf Route
+app.delete("/delpaper/:title",async(req,res)=>{
+  try {
+    const Dlink=req.params.title;
+    const DeleteNote=await NoteModel.findOneAndDelete({
+      title:Dlink,
+    });
+    console.log(DeleteNote);
+    if(!DeleteNote){
+      console.log("Not Deleted Notes")
+      return res.json({
+        message:"not deleted notes"
+      })
+      res.json({
+        message:"Note Deleted Successfully"
+      })
+    }  
+  } catch (error) {
+    console.log(error.message)
+    res.json({
+      message:error.message,
+    })
+  }
+})
+
+//Delete Post Route
+app.delete("/deletepost/:title",async(req,res)=>{
+  try {
+    const Dlink=req.params.title;
+    const DeleteNote=await PostModel.findOneAndDelete({
+      title:Dlink,
+    });
+    console.log(DeleteNote);
+    if(!DeleteNote){
+      console.log("Not Deleted Post")
+      return res.json({
+        message:"not deleted Post"
+      })
+      res.json({
+        message:"Note Deleted Successfully"
+      })
+    }  
+  } catch (error) {
+    console.log(error.message)
+    res.json({
+      message:error.message,
+    })
+  }
+})
+
 app.listen(process.env.PORT, () => {
   console.log(`App is listening on ${process.env.PORT}`);
 });
